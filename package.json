@@ -1,0 +1,28 @@
+{
+  "name": "playwright-cucumber-udemy-course",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "clean:reports": "rimraf test-result && mkdirp test-result",
+    "generate:report": "npx ts-node ./src/helper/reportGenerate.ts",
+    "pretest": "npm run clean:reports",
+    "posttest": "npm run generate:report",
+    "execute:script": "cucumber-js test",
+    "test": "npm run execute:script || npm run posttest",
+    "execute:script:failed": "cucumber-js -p rerun @rerun.txt",
+    "test:failed": "npm run execute:script:failed || npm run generate:report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@cucumber/cucumber": "^9.5.1",
+    "@playwright/test": "^1.53.2",
+    "@types/node": "^20.6.3",
+    "mkdirp": "^3.0.1",
+    "multiple-cucumber-html-reporter": "^3.6.2",
+    "rimraf": "^5.0.1",
+    "ts-node": "^10.9.1"
+  }
+}
